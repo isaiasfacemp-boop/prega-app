@@ -1110,8 +1110,133 @@ const SLIDE_MODELOS = {
     subtituloCor: '#6ee7b7',
     fonte: 'sans-serif',
     overlay: ''
+  },
+  ouro: {
+    nome: 'Dourado Real',
+    bgs: ['#1c1917','#292524','#1c1917','#2a2118'],
+    tituloCor: '#fbbf24',
+    textoCor: '#fef3c7',
+    versiculoCor: '#f59e0b',
+    subtituloCor: '#fcd34d',
+    fonte: 'serif',
+    overlay: ''
+  },
+  oceano: {
+    nome: 'Oceano Profundo',
+    bgs: ['#042f2e','#134e4a','#083344','#0f3d3e'],
+    tituloCor: '#5eead4',
+    textoCor: '#ccfbf1',
+    versiculoCor: '#2dd4bf',
+    subtituloCor: '#99f6e4',
+    fonte: 'sans-serif',
+    overlay: ''
+  },
+  rosa: {
+    nome: 'Aurora Rosa',
+    bgs: ['#500724','#831843','#4a044e','#701a3c'],
+    tituloCor: '#fbcfe8',
+    textoCor: '#fce7f3',
+    versiculoCor: '#f472b6',
+    subtituloCor: '#f9a8d4',
+    fonte: 'serif',
+    overlay: ''
+  },
+  grafite: {
+    nome: 'Grafite Puro',
+    bgs: ['#0a0a0a','#171717','#0a0a0a','#1c1c1c'],
+    tituloCor: '#ffffff',
+    textoCor: '#e5e5e5',
+    versiculoCor: '#facc15',
+    subtituloCor: '#a3a3a3',
+    fonte: 'sans-serif',
+    overlay: ''
+  },
+  pergaminho: {
+    nome: 'Pergaminho',
+    bgs: ['#fef3c7','#fde68a','#fef3c7','#fcefb4'],
+    tituloCor: '#78350f',
+    textoCor: '#92400e',
+    versiculoCor: '#b45309',
+    subtituloCor: '#a16207',
+    fonte: 'serif',
+    overlay: ''
+  },
+  ceu: {
+    nome: 'Céu Claro',
+    bgs: ['#e0f2fe','#bae6fd','#e0f2fe','#cfeafe'],
+    tituloCor: '#0c4a6e',
+    textoCor: '#075985',
+    versiculoCor: '#0284c7',
+    subtituloCor: '#0369a1',
+    fonte: 'sans-serif',
+    overlay: ''
+  },
+  vinho: {
+    nome: 'Vinho Bordô',
+    bgs: ['#450a0a','#7f1d1d','#3b0a0a','#5f1414'],
+    tituloCor: '#fecaca',
+    textoCor: '#fee2e2',
+    versiculoCor: '#fca5a5',
+    subtituloCor: '#fda4af',
+    fonte: 'serif',
+    overlay: ''
+  },
+  noite: {
+    nome: 'Noite Estrelada',
+    bgs: ['#020617','#1e1b4b','#0f172a','#172554'],
+    tituloCor: '#c7d2fe',
+    textoCor: '#e0e7ff',
+    versiculoCor: '#818cf8',
+    subtituloCor: '#a5b4fc',
+    fonte: 'sans-serif',
+    overlay: '<div style="position:absolute;opacity:0.08;font-size:min(18vw,180px);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none">✦</div>'
+  },
+  lavanda: {
+    nome: 'Lavanda Suave',
+    bgs: ['#faf5ff','#f3e8ff','#faf5ff','#ede9fe'],
+    tituloCor: '#581c87',
+    textoCor: '#6b21a8',
+    versiculoCor: '#9333ea',
+    subtituloCor: '#7e22ce',
+    fonte: 'serif',
+    overlay: ''
+  },
+  porsol: {
+    nome: 'Pôr do Sol',
+    bgs: ['#7c2d12','#9a3412','#831843','#6b21a8'],
+    tituloCor: '#ffedd5',
+    textoCor: '#fff7ed',
+    versiculoCor: '#fdba74',
+    subtituloCor: '#fed7aa',
+    fonte: 'sans-serif',
+    overlay: '<div style="position:absolute;opacity:0.07;font-size:min(18vw,180px);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;user-select:none">☀</div>'
   }
 };
+
+
+// Cards dos modelos extras (gerados a partir de SLIDE_MODELOS)
+(function montarModelosExtras(){
+  const fixos = ['classico','cruz','fogo','minimalista','roxo','natureza'];
+  const grid = document.querySelector('#modal-modelos div[style*="grid-template-columns"]');
+  if (!grid) return;
+  Object.keys(SLIDE_MODELOS).forEach(id => {
+    if (fixos.includes(id)) return;
+    const m = SLIDE_MODELOS[id];
+    const card = document.createElement('div');
+    card.className = 'modelo-card';
+    card.id = 'modelo-btn-' + id;
+    card.setAttribute('onclick', "selecionarModelo('" + id + "')");
+    card.style.cssText = 'cursor:pointer;border:2px solid var(--border);border-radius:12px;overflow:hidden';
+    card.innerHTML =
+      '<div style="background:linear-gradient(135deg,' + m.bgs[0] + ',' + m.bgs[1] + ');padding:14px;aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-family:' + m.fonte + '">' +
+        '<div style="color:' + m.tituloCor + ';font-weight:800;font-size:0.65rem;letter-spacing:1px">TÍTULO</div>' +
+        '<div style="color:' + m.subtituloCor + ';font-size:0.5rem;margin-top:4px">Subtítulo</div>' +
+        '<div style="color:' + m.versiculoCor + ';font-size:0.45rem;margin-top:6px">📖 Versículo</div>' +
+      '</div>' +
+      '<div style="padding:8px;text-align:center;font-size:0.78rem;font-weight:600">' + m.nome + '</div>';
+    grid.appendChild(card);
+  });
+})();
 
 function trocarModelo() {
   // Abre modal sem checar topicos — só para trocar modelo e reger
